@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>snugly | Little Characters</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lcproduct.css">
+</head>
+<body>
+
+  <div class="scene" aria-hidden="true">
+    <i class="blob blob-1"></i><i class="blob blob-2"></i><i class="blob blob-3"></i><i class="blob blob-4"></i>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="lens" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="2" seed="4" result="n"/>
+      <feGaussianBlur in="n" stdDeviation="3" result="nb"/>
+      <feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <!-- HEADER: same as the other pages -->
+  <script src="header.js"></script>
+
+  <main class="pdp" id="pdp">
+
+    <div class="crumbs">
+      <a class="back glass" href="littlecharacters.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        BACK
+      </a>
+    </div>
+
+    <div class="pd" id="pd">
+
+      <!-- LEFT: the big picture + photo thumbnails -->
+      <div class="pd-left">
+        <div class="pd-hero" id="pdHero">
+          <img id="bigImg" alt="" draggable="false">
+        </div>
+        <div class="pd-thumbs">
+          <button class="th-arrow" id="prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="th-strip" id="thumbs" role="group" aria-label="Choose a photo"></div>
+          <button class="th-arrow" id="next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+
+      <!-- MIDDLE: name, price, about, buttons -->
+      <div class="pd-mid">
+        <h1 class="name" id="pdName"></h1>
+        <p class="price"><small>Price:</small><span id="pdPrice"></span></p>
+        <button class="rv-link" id="rvLink" type="button" aria-expanded="false" aria-controls="rvPanel">
+          <span class="stars" id="rvLinkStars" aria-hidden="true">☆☆☆☆☆</span><b id="rvLinkAvg">0.0</b><span class="cnt-txt" id="rvLinkCount">No reviews yet</span>
+        </button>
+
+        <!-- ABOUT: a dictionary entry for this friend's name -->
+        <section class="about glass" id="about" aria-labelledby="aboutTitle">
+          <h2 id="aboutTitle"><button class="about-toggle" id="aboutBtn" type="button" aria-expanded="false" aria-controls="aboutBody"><span>About this friend</span><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button></h2>
+          <div class="about-body" id="aboutBody" role="region" aria-labelledby="aboutTitle" inert>
+            <div class="about-in"><div class="about-pad" id="aboutPad"></div></div>
+          </div>
+        </section>
+
+        <!-- ADD TO BAG | wishlist paw -->
+        <div class="buy" id="buyRow">
+          <button class="pillbtn" id="buyBtn" type="button">ADD TO BAG</button>
+          <button class="wishb wish" id="wishB" type="button" aria-pressed="false">
+            <span class="tip">add to wishlist</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT: reviews side panel -->
+      <aside class="rv-panel" id="rvPanel" aria-label="Reviews" inert>
+        <button class="rv-x" id="rvX" type="button" aria-label="Close reviews">&times;</button>
+        <div class="rv-inner">
+          <div class="rv-tabs" role="tablist">
+            <button class="rv-t" role="tab" aria-selected="false" data-pane="paneInfo" type="button">information</button>
+            <button class="rv-t is-on" role="tab" aria-selected="true" data-pane="paneOverview" type="button">overview</button>
+          </div>
+
+          <div class="rv-pane" id="paneInfo" role="tabpanel" hidden>
+            <dl class="info-list" id="infoList">
+              <!-- filled by script -->
+            </dl>
+          </div>
+
+          <div class="rv-pane" id="paneOverview" role="tabpanel">
+            <div class="rvw-sum glass">
+              <div class="rvw-score">
+                <span class="rvw-avg" id="rvwAvg">0.0</span>
+                <div><div class="rvw-stars" id="rvwAvgStars" aria-hidden="true">☆☆☆☆☆</div><span class="rvw-count" id="rvwCount">No reviews yet</span></div>
+              </div>
+              <button class="pillbtn" id="rvwOpen" type="button" aria-expanded="false" aria-controls="rvwFormWrap">WRITE A REVIEW</button>
+            </div>
+
+            <div class="rvw-form-wrap" id="rvwFormWrap" inert>
+              <div class="rvw-form-in">
+                <form class="rvw-form glass" id="rvwForm" novalidate>
+                  <div class="rvw-row">
+                    <div class="rvw-field"><label for="rvwName">Your name</label><input class="rvw-in" id="rvwName" maxlength="30" autocomplete="given-name" placeholder="e.g. Mika"></div>
+                    <div class="rvw-field"><span class="rvw-lab" id="rvwRateLab">Your rating</span>
+                      <div class="rvw-pick" id="rvwPick" role="radiogroup" aria-labelledby="rvwRateLab"></div></div>
+                  </div>
+                  <div class="rvw-field"><label for="rvwHead">Title (optional)</label><input class="rvw-in" id="rvwHead" maxlength="60" placeholder="Sum it up in a few words"></div>
+                  <div class="rvw-field"><label for="rvwText">Your review</label><textarea class="rvw-in" id="rvwText" maxlength="600" placeholder="How is your new friend doing?"></textarea></div>
+                  <div class="rvw-field"><span class="rvw-lab">Add photos (optional)</span>
+                    <div class="rvw-up" id="rvwUp">
+                      <button class="rvw-add" id="rvwAdd" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 016.5 6h1.2l1.3-2h6l1.3 2h1.2A2.5 2.5 0 0120 8.5v8a2.5 2.5 0 01-2.5 2.5h-11A2.5 2.5 0 014 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg>Add photo</button>
+                    </div>
+                    <input id="rvwFile" type="file" accept="image/*" multiple hidden>
+                    <span class="rvw-note">Up to 3 photos, 5 MB each.</span>
+                  </div>
+                  <div class="rvw-err" id="rvwErr" role="alert"></div>
+                  <div class="rvw-actions">
+                    <button class="pillbtn" type="submit">POST REVIEW</button>
+                    <button class="rand" id="rvwCancel" type="button">cancel</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <ul class="rvw-list" id="rvwList" aria-live="polite">
+              <li class="rvw-empty" id="rvwEmpty">No reviews yet. Be the first to tell us how your friend is doing.</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="rvw-lb" id="rvwLb" aria-hidden="true"><button type="button" id="rvwLbX" aria-label="Close photo">&times;</button><img alt=""></div>
+
+    <!-- MEET MY FRIENDS | TRENDING -->
+    <section class="more" aria-label="More friends">
+      <div class="more-tabs glass" role="tablist">
+        <i class="more-pill" id="morePill"></i>
+        <button class="more-tab is-on" role="tab" aria-selected="true"  data-tab="friends">Meet my friends</button>
+        <button class="more-tab"       role="tab" aria-selected="false" data-tab="trending">Trending</button>
+      </div>
+      <div class="more-grid" id="moreGrid" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <button class="rv-tab" id="rvTab" type="button" aria-expanded="false" aria-controls="rvPanel" aria-label="Open reviews">
+    <b id="rvTabAvg">0.0</b><span class="st" aria-hidden="true">★★★★★</span><small id="rvTabCount">No reviews yet</small>
+  </button>
+  <div class="rv-back" id="rvBack"></div>
+
+  <div class="bag-toasts" id="bagToasts" role="status" aria-live="polite"></div>
+
+  <script src="shared.js"></script>
+  <script>
+    /* =========================================================
+       THE DATABASE: all 25 little characters live here.
+       Add a new one by adding an entry to this object.
+       ========================================================= */
+    const LC = {
+      asparagus: {
+        name: "Asparagus", price: 1000, tint: "#B5C46E",
+        photos: [
+          { label: "Front", img: "littlecharacters/asparagus.png" },
+          { label: "Photo 2", img: "littlecharacters/asparagus/asparagus1.png" },
+          { label: "Photo 3", img: "littlecharacters/asparagus/asparagus2.png" }
+        ],
+        meaning: "A tall, leafy stalk with a sweet smile. Stands tall and gives even taller hugs.",
+        origin: "Asparagus comes from the ancient Greek asparagos, the name for the same tender green shoot, and travelled through Latin into English.",
+        facts: ["Small · 22 cm", "Machine washable"],
+        cat: "Veggies"
+      },
+      broccoli: {
+        name: "Broccoli", price: 1050, tint: "#B5C46E",
+        photos: [{ label: "Front", img: "littlecharacters/broccoli.png" }],
+        meaning: "A fluffy little tree-top with a big heart. Surprisingly good at being cuddled.",
+        origin: "From the Italian plural of broccolo, meaning the flowering top of a cabbage.",
+        facts: ["Small · 20 cm", "Machine washable"],
+        cat: "Veggies"
+      },
+      carrot: {
+        name: "Carrot Pal", price: 950, tint: "#F0DDAE",
+        photos: [{ label: "Front", img: "littlecharacters/carrot.png" }],
+        meaning: "A bright, crunchy-looking carrot with a soft, squishy middle. Easy to love and easy to hold.",
+        origin: "From the Greek karoton, which named the orange root long before it was orange.",
+        facts: ["Small · 24 cm", "Machine washable"],
+        cat: "Veggies"
+      },
+      corn: {
+        name: "Corn", price: 1100, tint: "#F0DDAE",
+        photos: [{ label: "Front", img: "littlecharacters/corn.png" }],
+        meaning: "A golden cob wrapped in leafy green. Always a-maize-ing at giving hugs.",
+        origin: "An old Germanic word for a small seed or grain.",
+        facts: ["Small · 24 cm", "Machine washable"],
+        cat: "Veggies"
+      },
+      eggplant: {
+        name: "Eggplant", price: 1100, tint: "#B5C46E",
+        photos: [{ label: "Front", img: "littlecharacters/eggplant.png" }],
+        meaning: "A shiny purple eggplant with a cheeky grin. The coolest veggie in the patch.",
+        origin: "Named for the pale, egg-shaped fruit of the original European variety.",
+        facts: ["Small · 22 cm", "Machine washable"],
+        cat: "Veggies"
+      },
+      garlic: {
+        name: "Garlic", price: 950, tint: "#F3EEDB",
+        photos: [{ label: "Front", img: "littlecharacters/garlic.png" }],
+        meaning: "A round, cloud-soft bulb with leafy green feet. Keeps everyone close, never too strong.",
+        origin: "From the Old English garleac, literally spear-leek.",
+        facts: ["Small · 16 cm", "Machine washable"],
+        cat: "Veggies"
+      },
+      peanut: {
+        name: "Peanut", price: 950, tint: "#F0DDAE",
+        photos: [{ label: "Front", img: "littlecharacters/peanut.png" }],
+        meaning: "A snug little peanut in a toasty brown shell. Small, sweet and extra huggable.",
+        origin: "A folk-name that arrived long after the plant itself did.",
+        facts: ["Small · 18 cm", "Machine washable"],
+        cat: "Veggies"
+      },
+      cake: {
+        name: "Cake", price: 1350, tint: "#F0DDAE",
+        photos: [{ label: "Front", img: "littlecharacters/cake.png" }],
+        meaning: "A cheerful birthday cake with a tiny candle on top. Every day is a party when it's around.",
+        origin: "From the Old Norse kaka, cooked over an open fire.",
+        facts: ["Small · 20 cm", "Machine washable"],
+        cat: "Foods"
+      },
+      cinnamonbun: {
+        name: "Cinnamon Bun", price: 1150, tint: "#F0DDAE",
+        photos: [{ label: "Front", img: "littlecharacters/cinnamonbun.png" }],
+        meaning: "A warm, swirly cinnamon bun that is best enjoyed with a big hug.",
+        origin: "Cinnamon travelled from the Spice Islands; bun comes from an old word for a swollen lump of dough.",
+        facts: ["Small · 18 cm", "Machine washable"],
+        cat: "Foods"
+      },
+      coffee: {
+        name: "Amuseable Coffee", price: 1150, tint: "#C9BC93",
+        photos: [{ label: "Front", img: "littlecharacters/coffee.png" }],
+        meaning: "A sleepy cup of coffee with a big smile. Perfect company for slow, cozy mornings.",
+        origin: "From the Turkish kahve, borrowed from the Arabic qahwa, the drink of the bean.",
+        facts: ["Small · 18 cm", "Machine washable"],
+        cat: "Foods"
+      },
+      eggsandwich: {
+        name: "Egg Sandwich", price: 1200, tint: "#F3EEDB",
+        photos: [{ label: "Front", img: "littlecharacters/eggsandwich.png" }],
+        meaning: "Sunny-side up on soft toast. A breakfast friend who is always in a good mood.",
+        origin: "From the Old English sand + the Old Norse word for a buttered slice.",
+        facts: ["Small · 20 cm", "Machine washable"],
+        cat: "Foods"
+      },
+      pretzel: {
+        name: "Pretzel", price: 1100, tint: "#C9BC93",
+        photos: [{ label: "Front", img: "littlecharacters/pretzel.png" }],
+        meaning: "A twisty, golden pretzel with a squishy hug and a very salty sense of humor.",
+        origin: "From German Brezel, whose Latin root means little arms.",
+        facts: ["Small · 22 cm", "Machine washable"],
+        cat: "Foods"
+      },
+      sandwich: {
+        name: "Sandwich", price: 1200, tint: "#F0DDAE",
+        photos: [{ label: "Front", img: "littlecharacters/sandwich.png" }],
+        meaning: "Stuffed with good vibes and cozy cuddles. A lunchtime pal who is always up for a snuggle.",
+        origin: "Named after the Earl of Sandwich, who reportedly did not want to leave his card game.",
+        facts: ["Medium · 28 cm", "Machine washable"],
+        cat: "Foods"
+      },
+      basketball: {
+        name: "Basketball", price: 1250, tint: "#F0DDAE",
+        photos: [{ label: "Front", img: "littlecharacters/basketball.png" }],
+        meaning: "A bouncy, squishy basketball that never misses a cuddle. Ready for game night and nap time.",
+        origin: "Named in 1891 after the peach baskets that served as the first hoops.",
+        facts: ["Medium · 24 cm", "Machine washable"],
+        cat: "Sports"
+      },
+      football: {
+        name: "Football", price: 1250, tint: "#C9BC93",
+        photos: [{ label: "Front", img: "littlecharacters/football.png" }],
+        meaning: "A tough-looking football with the softest heart. Perfect for tackling a bad day.",
+        origin: "From foot + ball, so named because it was played on foot, not on horseback.",
+        facts: ["Medium · 26 cm", "Machine washable"],
+        cat: "Sports"
+      },
+      tennisball: {
+        name: "Tennis Ball", price: 1150, tint: "#B5C46E",
+        photos: [{ label: "Front", img: "littlecharacters/tennisball.png" }],
+        meaning: "A zippy tennis ball in a sweatband, ready for a rally of hugs.",
+        origin: "Named after the server's call of tenez, French for hold.",
+        facts: ["Small · 20 cm", "Machine washable"],
+        cat: "Sports"
+      },
+      flowers: {
+        name: "Flowers", price: 1300, tint: "#F0DDAE",
+        photos: [{ label: "Front", img: "littlecharacters/flowers.png" }],
+        meaning: "A pretty bouquet that never wilts. A sweet little gift for someone you love.",
+        origin: "From the Old French flur, from the Latin flos, meaning blossom.",
+        facts: ["Medium · 26 cm", "Machine washable"],
+        cat: "Nature"
+      },
+      plant: {
+        name: "Plant", price: 1200, tint: "#B5C46E",
+        photos: [{ label: "Front", img: "littlecharacters/plant.png" }],
+        meaning: "A leafy little palm that needs no watering, only cuddles.",
+        origin: "From the Latin planta, a sprout or shoot.",
+        facts: ["Medium · 28 cm", "Machine washable"],
+        cat: "Nature"
+      },
+      sun: {
+        name: "Sun", price: 1250, tint: "#F0DDAE",
+        photos: [{ label: "Front", img: "littlecharacters/sun.png" }],
+        meaning: "A warm, golden sun with a sleepy smile. Brings sunshine to any shelf, even on rainy days.",
+        origin: "From the Old English sunne, one of the oldest words in the language.",
+        facts: ["Small · 22 cm", "Machine washable"],
+        cat: "Nature"
+      },
+      pertasnowboot: {
+        name: "Perta Snow Boot", price: 1100, tint: "#F3EEDB",
+        photos: [{ label: "Front", img: "littlecharacters/pertasnowboot.png" }],
+        meaning: "A cozy snow boot with a little loop to hang by. Keeps your toes (and your heart) warm.",
+        origin: "Perta is a snugly little nickname of our own.",
+        facts: ["Small · 22 cm", "Machine washable"],
+        cat: "Objects"
+      },
+      wateringcan: {
+        name: "Watering Can", price: 1200, tint: "#B5C46E",
+        photos: [{ label: "Front", img: "littlecharacters/wateringcan.png" }],
+        meaning: "A cheerful green watering can who helps every garden grow, one cuddle at a time.",
+        origin: "From the Old English waeter + canne, a vessel for water.",
+        facts: ["Small · 22 cm", "Machine washable"],
+        cat: "Objects"
+      },
+      comet: {
+        name: "Comet", price: 1250, tint: "#F0DDAE",
+        photos: [{ label: "Front", img: "littlecharacters/comet.png" }],
+        meaning: "A fluffy little comet that zoomed in from outer space, tail first.",
+        origin: "From the Greek kometes, meaning long-haired star.",
+        facts: ["Small · 20 cm", "Machine washable"],
+        cat: "Fantasy"
+      },
+      dragon: {
+        name: "Dragon", price: 1350, tint: "#B5C46E",
+        photos: [{ label: "Front", img: "littlecharacters/dragon.png" }],
+        meaning: "A gentle blue dragon with a sleepy smile. Breathes only warm, fuzzy feelings.",
+        origin: "From the Greek drakon, a great serpent, watching over treasure.",
+        facts: ["Medium · 30 cm", "Machine washable"],
+        cat: "Fantasy"
+      },
+      rockleton: {
+        name: "Rockleton", price: 1250, tint: "#C9BC93",
+        photos: [{ label: "Front", img: "littlecharacters/rockleton.png" }],
+        meaning: "A mossy little rock creature with a very big heart. Solid, steady and softer than he looks.",
+        origin: "A snugly little surname we invented for a rock.",
+        facts: ["Medium · 26 cm", "Machine washable"],
+        cat: "Fantasy"
+      }
+    };
+
+    /* ---------- BUILD "FRIENDS" AND "TRENDING" AUTOMATICALLY ---------- */
+    const card = (key, c) => ({
+      name: c.name.toUpperCase(),
+      price: "₱" + c.price.toLocaleString(),
+      img: c.photos[0].img,
+      tag: "",
+      stars: 5,
+      href: `lcproduct.html?c=${key}`
+    });
+
+    Object.keys(LC).forEach(key => {
+      const c = LC[key];
+      // 3 friends from the same category
+      c.friends = Object.keys(LC)
+        .filter(k => k !== key && LC[k].cat === c.cat)
+        .slice(0, 4)
+        .map(k => card(k, LC[k]));
+      // trending = whatever's on the trending list, matched by key
+      c.trending = ["eggplant", "sun", "comet", "dragon"]
+        .filter(k => k !== key && LC[k])
+        .map(k => ({ ...card(k, LC[k]), tag: (k === "dragon" ? "Best Seller" : "Trending") }));
+    });
+
+    /* ---------- READ ?c= FROM URL, LOAD THAT CHARACTER ---------- */
+    const slug = new URLSearchParams(location.search).get("c") || "asparagus";
+    const data = LC[slug] || LC.asparagus;
+    window.PRODUCT = data;
+
+    /* ---------- FILL IN THE HTML ---------- */
+    document.title = "snugly | " + data.name;
+    document.getElementById("pdName").textContent = data.name;
+    document.getElementById("pdPrice").textContent = "₱" + data.price.toLocaleString();
+    document.getElementById("bigImg").src = data.photos[0].img;
+    document.getElementById("bigImg").alt = data.name + ", photo 1";
+
+    // About card
+    document.getElementById("aboutPad").innerHTML = `
+      <dl>
+        <dt><dfn>${data.name}</dfn></dt>
+        <dd class="grammar">noun</dd>
+        <dd class="meaning">${data.meaning}</dd>
+        <dd class="origin"><em>${data.name}</em> — ${data.origin}</dd>
+      </dl>
+      <ul class="facts">${data.facts.map(f => `<li>${f}</li>`).join("")}</ul>
+    `;
+
+    // Info tab
+    document.getElementById("infoList").innerHTML = `
+      <div><dt>Size</dt><dd>${data.facts[0]}</dd></div>
+      <div><dt>Care</dt><dd>${data.facts[1]}</dd></div>
+      <div><dt>Delivery</dt><dd>3 to 5 business days. Free shipping from ₱1,500.</dd></div>
+      <div><dt>Gift bag</dt><dd>Add one for ₱200 in your bag.</dd></div>
+    `;
+
+    // Wire up the wishlist button name
+    document.getElementById("wishB").dataset.name = data.name.toUpperCase();
+    document.getElementById("wishB").setAttribute("aria-label", "Add " + data.name + " to wishlist");
+    document.getElementById("buyRow").dataset.name = data.name.toUpperCase();
+  </script>
+  <script src="lcproduct.js"></script>
+  <script src="footer.js"></script>
+</body>
+</html>

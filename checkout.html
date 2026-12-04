@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>snugly | your bag</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="account.css">
+  <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+
+  <div class="scene" aria-hidden="true">
+    <i class="blob blob-1"></i><i class="blob blob-2"></i><i class="blob blob-3"></i><i class="blob blob-4"></i>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="lens" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="2" seed="4" result="n"/>
+      <feGaussianBlur in="n" stdDeviation="3" result="nb"/>
+      <feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <!-- HEADER: the same one as home.html -->
+
+  <main class="co">
+
+    <!-- =====================================================
+         STEP 1: YOUR BAG
+         ===================================================== -->
+    <section id="stepBag" aria-labelledby="bagTitle">
+      <div class="co-grid">
+        <div class="co-main">
+          <h1 class="co-h" id="bagTitle">Your Bag</h1>
+
+          <div class="ship">
+            <p class="ship-msg" id="shipMsg" aria-live="polite"></p>
+            <div class="ship-bar" aria-hidden="true">
+              <i class="ship-fill" id="shipFill"></i>
+              <span class="ship-node" id="nodeShip" style="--x:33%"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><small>Free Shipping at ₱1,500</small></span>
+              <span class="ship-node" id="nodeSave" style="--x:66%"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><small>Save 20% at 3+</small></span>
+            </div>
+          </div>
+
+          <ul class="bag-list" id="bagList"></ul>
+
+          <div class="gb" id="gb" hidden>
+            <svg class="gb-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M4 13h16M12 9C10 5 6 6 7.500 9M12 9c2-4 6-3 4.500 0"/></svg>
+            <div class="gb-txt"><b>Add a Gift Bag</b>+ ₱200</div>
+            <button class="gb-btn" id="gbBtn" type="button" aria-pressed="false">+ ADD</button>
+          </div>
+        </div>
+
+        <aside class="co-side" aria-label="Order summary">
+          <div class="co-card glass sum">
+            <dl id="sumRows"></dl>
+            <button class="co-go" id="goCheckout" type="button"><span>CHECKOUT</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <p class="sum-note">Taxes included. Personalised items take 3 extra business days.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         STEP 2: CHECKOUT  (nothing goes through until it is all filled in)
+         ===================================================== -->
+    <section id="stepPay" aria-labelledby="payTitle" hidden>
+      <div class="co-grid">
+        <form class="pay-form" id="payForm" novalidate>
+          <a class="co-back" id="backBag" href="#bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to bag</a>
+          <h1 class="co-h" id="payTitle">Checkout</h1>
+
+          <!-- who -->
+          <div class="who" id="whoSigned" hidden>
+            <span class="who-av" id="whoAv">E</span>
+            <span class="who-mail" id="whoMail"></span>
+            <button class="who-out" id="whoOut" type="button">sign out</button>
+          </div>
+          <div class="co-card glass guest" id="guestBox">
+            <div class="fld"><label for="cEmail">Email</label><input id="cEmail" type="email" autocomplete="email" placeholder="you@email.com"><small class="fld-err" role="alert"></small></div>
+            <p class="guest-alt">Have an account? <a href="account.html">Log in</a> for a faster checkout.</p>
+          </div>
+
+          <!-- opt in -->
+          <div class="opt co-card glass">
+            <label>
+              <input type="checkbox" id="optIn"><span class="opt-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <span class="opt-txt">We would like to email you news and promotions. Tick to <b>opt in</b>.
+                <!-- Opt-in section -->
+<small><a href="legal.html?c=cookies">Click here</a> for an overview of how your personal data is processed for marketing purposes or see our <a href="legal.html?c=privacy">Privacy Policy</a> for further information.</small></span>
+            </label>
+          </div>
+
+          <!-- gift note -->
+          <div class="opt co-card glass">
+            <label>
+              <input type="checkbox" id="giftNote"><span class="opt-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <span class="opt-txt">Add a gift note!</span>
+            </label>
+            <div class="reveal" id="noteReveal">
+              <div class="reveal-in"><div class="reveal-pad">
+                <textarea class="note-area" id="noteText" maxlength="200" placeholder="Write a message to go with the gift…" aria-label="Gift note"></textarea>
+                <small class="fld-err" role="alert"></small>
+                <div class="note-foot"><span>We handwrite it on a card.</span><span class="cnt" id="noteCnt">0/200</span></div>
+              </div></div>
+            </div>
+          </div>
+
+          <!-- delivery -->
+          <h2 class="co-h2">Delivery</h2>
+          <div class="co-card glass form-card">
+            <div class="fld"><label for="cName">Full name</label><input id="cName" autocomplete="name"><small class="fld-err" role="alert"></small></div>
+            <div class="fld"><label for="cPhone">Mobile number</label><input id="cPhone" type="tel" autocomplete="tel" placeholder="09XX XXX XXXX"><small class="fld-err" role="alert"></small></div>
+            <div class="fld"><label for="cStreet">House no., street, barangay</label><input id="cStreet" autocomplete="street-address"><small class="fld-err" role="alert"></small></div>
+            <div class="fld-row fld-row3">
+              <div class="fld"><label for="cCity">City / municipality</label><input id="cCity" autocomplete="address-level2"><small class="fld-err" role="alert"></small></div>
+              <div class="fld"><label for="cProv">Province</label><input id="cProv" autocomplete="address-level1"><small class="fld-err" role="alert"></small></div>
+              <div class="fld"><label for="cZip">Postal code</label><input id="cZip" inputmode="numeric" autocomplete="postal-code"><small class="fld-err" role="alert"></small></div>
+            </div>
+            <p class="fine">Standard delivery takes 3 to 5 business days. Free shipping on orders from ₱1,500.</p>
+          </div>
+
+          <!-- payment -->
+          <h2 class="co-h2">Payment</h2>
+          <div class="co-card glass form-card">
+            <div class="pms" role="radiogroup" aria-label="Payment method">
+              <label class="pm"><input type="radio" name="pm" value="gcash"><i></i>GCash</label>
+              <label class="pm"><input type="radio" name="pm" value="maya"><i></i>Maya</label>
+              <label class="pm"><input type="radio" name="pm" value="card"><i></i>Credit / debit card</label>
+              <label class="pm"><input type="radio" name="pm" value="cod"><i></i>Cash on delivery</label>
+            </div>
+            <small class="fld-err pm-err" id="pmErr" role="alert"></small>
+
+            <p class="pm-note" id="pmNote" hidden></p>
+            <div class="card-fields" id="cardFields" hidden>
+              <div class="fld"><label for="cardName">Name on card</label><input id="cardName" autocomplete="cc-name"><small class="fld-err" role="alert"></small></div>
+              <div class="fld"><label for="cardNo">Card number</label><input id="cardNo" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456"><small class="fld-err" role="alert"></small></div>
+              <div class="fld-row">
+                <div class="fld"><label for="cardExp">Expiry</label><input id="cardExp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY"><small class="fld-err" role="alert"></small></div>
+                <div class="fld"><label for="cardCvc">CVC</label><input id="cardCvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123"><small class="fld-err" role="alert"></small></div>
+              </div>
+              <p class="fine">Your card details are never saved.</p>
+            </div>
+
+            <div class="opt save-line">
+              <label>
+                <input type="checkbox" id="saveInfo"><span class="opt-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                <span class="opt-txt">Save my information for a faster checkout
+                  <small>By paying, you agree to create a snugly account subject to snugly's <a href="legal.html?c=terms">Terms</a> and <a href="legal.html?c=privacy">Privacy Policy</a>.</small></span>
+              </label>
+            </div>
+
+            <button class="abtn place" id="placeBtn" type="submit"><span>PLACE ORDER</span></button>
+            <p class="place-err" id="placeErr" role="alert"></p>
+          </div>
+        </form>
+
+        <aside class="co-side" aria-label="Order summary">
+          <div class="co-card glass sum">
+            <ul class="sum-items" id="sumItems"></ul>
+            <dl id="sumRows2"></dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         STEP 3: DONE
+         ===================================================== -->
+    <section id="stepDone" aria-labelledby="doneTitle" hidden>
+      <div class="done glass">
+        <span class="done-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <h1 id="doneTitle">Thank you, <span id="doneName">friend</span>!</h1>
+        <p>Your order is in. We sent the details to <b id="doneMail"></b>, and we will let you know when your little friends are on their way.</p>
+        <span class="done-no" id="doneNo">SNG-000000</span>
+        <p>Total paid or due: <b id="doneTotal"></b></p>
+        <div class="done-rows">
+          <a class="abtn" href="shopall.html">Keep shopping</a>
+          <a class="abtn" href="account.html">My account</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PDF popup (marketing preferences) with a Download button -->
+  <dialog class="pdf-dlg" id="pdfDlg" aria-labelledby="pdfTitle">
+    <div class="pdf-box">
+      <div class="pdf-head">
+        <h2 id="pdfTitle">Document</h2>
+        <div class="pdf-actions">
+          <a class="pdf-dl" id="pdfDownload" href="#" download>Download</a>
+          <button class="pdf-x" id="pdfClose" type="button" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <object id="pdfObj" type="application/pdf" width="100%" height="100%">
+        <p>Your browser can't show this PDF here. <a id="pdfFallback" href="#" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+      </object>
+    </div>
+  </dialog>
+
+  <div class="bag-toasts" id="bagToasts" role="status" aria-live="polite"></div>
+
+  <script src="header.js"></script>
+  <script src="shared.js"></script>
+  <script src="checkout.js"></script>
+  <script src="footer.js"></script>
+</body>
+</html>

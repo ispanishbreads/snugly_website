@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>snugly | Legal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="scene" aria-hidden="true">
+    <i class="blob blob-1"></i><i class="blob blob-2"></i><i class="blob blob-3"></i><i class="blob blob-4"></i>
+  </div>
+
+  <script src="header.js"></script>
+
+  <!-- The JS will figure out which page to load here -->
+  <main id="legal"></main>
+
+  <div class="bag-toasts" id="bagToasts" role="status" aria-live="polite"></div>
+
+  <script src="shared.js"></script>
+  
+  <!-- Small script to read the URL ?c= and tell legal.js what to do -->
+  <script>
+    (function() {
+      const params = new URLSearchParams(location.search);
+      const page = params.get("c") || "privacy"; // Default to privacy
+      document.getElementById("legal").dataset.page = page;
+    })();
+  </script>
+
+  <!-- Loads the design and the text -->
+  <script src="legal.js"></script>
+  <script src="footer.js"></script>
+</body>
+</html>

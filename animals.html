@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>snugly | animals</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="animals.css">   
+</head>
+<body>
+
+  <div class="scene" aria-hidden="true">
+    <i class="blob blob-1"></i><i class="blob blob-2"></i><i class="blob blob-3"></i><i class="blob blob-4"></i>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="lens" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="2" seed="4" result="n"/>
+      <feGaussianBlur in="n" stdDeviation="3" result="nb"/>
+      <feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <!-- HEADER: the same one as home.html -->
+
+  <main class="pet">
+    <section class="pet-card" aria-labelledby="petTitle">
+
+      <figure class="pet-banner">
+        <img src="animals/animals-banner.png" alt="Plush friends playing on the beach">   <!-- your banner PNG -->
+      </figure>
+
+      <!-- tabs: the animal icons are drawn with SVG code, no PNG needed -->
+      <div class="pet-tabs" role="toolbar" aria-label="Choose an animal">
+        <i class="pet-slider" id="petSlider"></i>
+        <button class="pet-all is-on" type="button">ANIMALS</button>
+
+        <button class="pet-ico" style="--i:0" type="button" aria-pressed="false" aria-label="Bears" data-label="Bears" data-title="Bears">
+          <svg viewBox="0 0 32 32"><circle cx="9" cy="9.5" r="3.6"/><circle cx="23" cy="9.5" r="3.6"/><circle cx="16" cy="17.5" r="9.5"/><circle cx="12.3" cy="15.5" r=".9" fill="currentColor"/><circle cx="19.7" cy="15.5" r=".9" fill="currentColor"/><ellipse cx="16" cy="20.3" rx="3" ry="2.2"/><circle cx="16" cy="19.4" r=".8" fill="currentColor"/></svg>
+        </button>
+
+        <button class="pet-ico" style="--i:1" type="button" aria-pressed="false" aria-label="Bunnies" data-label="Bunnies" data-title="Bunnies">
+          <svg viewBox="0 0 32 32"><ellipse cx="11.5" cy="8" rx="2.6" ry="6.5"/><ellipse cx="20.5" cy="8" rx="2.6" ry="6.5"/><ellipse cx="16" cy="21" rx="9" ry="7.5"/><circle cx="12.5" cy="20" r=".9" fill="currentColor"/><circle cx="19.5" cy="20" r=".9" fill="currentColor"/><path d="M15 23.2h2l-1 1z"/></svg>
+        </button>
+
+        <button class="pet-ico" style="--i:2" type="button" aria-pressed="false" aria-label="Cats" data-label="Cats" data-title="Cats">
+          <svg viewBox="0 0 32 32"><path d="M6.5 15L7.5 5l6.2 4.2q2.3-.6 4.6 0L24.5 5l1 10c.8 8-4.2 11.5-9.5 11.5S5.7 23 6.5 15z"/><circle cx="12.3" cy="16.5" r=".9" fill="currentColor"/><circle cx="19.7" cy="16.5" r=".9" fill="currentColor"/><path d="M15 19.5h2l-1 1.2zM3.5 18.5l5 1M3.5 22l5-1.5M28.5 18.5l-5 1M28.5 22l-5-1.5"/></svg>
+        </button>
+
+        <button class="pet-ico" style="--i:3" type="button" aria-pressed="false" aria-label="Dogs" data-label="Dogs" data-title="Dogs">
+          <svg viewBox="0 0 32 32"><circle cx="16" cy="16.5" r="8.5"/><path d="M8.2 11C4 10.5 3.5 18 5.5 22c1.5 1.5 3.6.5 3.6-2"/><path d="M23.8 11C28 10.5 28.5 18 26.5 22c-1.5 1.5-3.6.5-3.6-2"/><circle cx="12.7" cy="15.5" r=".9" fill="currentColor"/><circle cx="19.3" cy="15.5" r=".9" fill="currentColor"/><ellipse cx="16" cy="20" rx="2.6" ry="1.9" fill="currentColor"/><path d="M16 21.8v2M14 24.2q2 1.4 4 0"/></svg>
+        </button>
+
+        <button class="pet-ico" style="--i:6" type="button" aria-pressed="false" aria-label="Birds" data-label="Birds" data-title="Birds">
+          <svg viewBox="0 0 32 32"><circle cx="16" cy="16.5" r="9.5"/><path d="M14 6.5q2-3 4 0"/><circle cx="12.3" cy="14.5" r=".9" fill="currentColor"/><circle cx="19.7" cy="14.5" r=".9" fill="currentColor"/><path d="M14.2 17.8h3.6L16 20.4z"/><path d="M6.8 17.5q-3.2 1.5-2.2 5.2q2.6-.4 4.2-2.6M25.2 17.5q3.2 1.5 2.2 5.2q-2.6-.4-4.2-2.6"/><path d="M13 26v2.5M19 26v2.5"/></svg>
+        </button>
+
+        <button class="pet-ico" style="--i:7" type="button" aria-pressed="false" aria-label="Sheep" data-label="Sheep" data-title="Sheep">
+          <svg viewBox="0 0 32 32"><path d="M9 11.5A4 4 0 0 1 16 8.7A4 4 0 0 1 23 11.5A4 4 0 0 1 25.5 18.5A4 4 0 0 1 22 24H10A4 4 0 0 1 6.5 18.5A4 4 0 0 1 9 11.5Z"/><ellipse cx="16" cy="18.5" rx="5" ry="5.3"/><circle cx="14" cy="17.8" r=".9" fill="currentColor"/><circle cx="18" cy="17.8" r=".9" fill="currentColor"/><ellipse cx="16" cy="21" rx="1.4" ry="1" fill="currentColor"/><path d="M12.5 24v3M19.5 24v3"/></svg>
+        </button>
+
+        <button class="pet-ico" style="--i:7" type="button" aria-pressed="false" aria-label="Frog" data-label="Frog" data-title="Frog">
+          <svg viewBox="0 0 32 32"><path d="M7 14.5A3.5 3.5 0 0 1 8 8A3.5 3.5 0 0 1 14.5 9.5H17.5A3.5 3.5 0 0 1 24 8A3.5 3.5 0 0 1 25 14.5C27.5 17 27.5 22 24 24.5C21 26.5 11 26.5 8 24.5C4.5 22 4.5 17 7 14.5Z"/><circle cx="10.5" cy="11" r="1.1" fill="currentColor"/><circle cx="21.5" cy="11" r="1.1" fill="currentColor"/><circle cx="14.5" cy="15.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="15.5" r=".5" fill="currentColor"/><path d="M10 19Q16 23 22 19"/><path d="M8.5 24.5L6.5 27M23.5 24.5L25.5 27"/></svg>
+        </button>
+      </div>
+
+      <div class="pet-panel">
+        <h1 id="petTitle">All animals</h1>
+        <p>Pick an animal above to see only those friends.</p>
+        <!-- FILTER + SORT BAR -->
+        <div class="pet-bar">
+          <button class="pet-filter-btn" id="filterBtn" type="button" aria-expanded="false" aria-controls="filterPanel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M16 7h5M3 17h4M11 17h10"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+            <span>Filter</span><i class="pet-fcount" id="fCount" hidden>0</i>
+          </button>
+
+          <div class="pet-bar-right">
+            <span class="pet-count" id="petCount" aria-live="polite">14 items</span>
+            <div class="pet-sort">
+              <button class="pet-sort-btn" id="sortBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="sortMenu">
+                Sort By
+                <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+              </button>
+              <div class="pet-sort-menu glass" id="sortMenu" role="listbox" aria-label="Sort by">
+                <button type="button" role="option" data-sort="featured" aria-selected="true">Featured</button>
+                <button type="button" role="option" data-sort="az" aria-selected="false">Name: A to Z</button>
+                <button type="button" role="option" data-sort="za" aria-selected="false">Name: Z to A</button>
+                <button type="button" role="option" data-sort="low" aria-selected="false">Price: low to high</button>
+                <button type="button" role="option" data-sort="high" aria-selected="false">Price: high to low</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pet-filters" id="filterPanel">
+          <div class="pet-filters-in">
+            <div class="pet-fgroup">
+              <h3>Size</h3>
+              <button class="fchip" type="button" data-filter="size" data-value="Small" aria-pressed="false">Small</button>
+              <button class="fchip" type="button" data-filter="size" data-value="Medium" aria-pressed="false">Medium</button>
+            </div>
+            <div class="pet-fgroup">
+              <h3>Extras</h3>
+              <button class="fchip" type="button" data-filter="personalize" aria-pressed="false">Personalize Me</button>
+              <button class="fchip" type="button" data-filter="wished" aria-pressed="false">In my wishlist</button>
+            </div>
+            <button class="pet-fclear" id="fClear" type="button">Clear all</button>
+          </div>
+        </div>
+
+        <div class="pet-grid" id="petGrid">
+          <p class="pet-empty">Your products go here.</p>
+        </div>
+
+        <!-- PAGES: 12 friends per page, the buttons are generated by animals.js -->
+        <nav class="pet-pager" id="petPager" aria-label="Pages" hidden></nav>
+      </div>
+
+    </section>
+  </main>
+
+     <div class="bag-toasts" id="bagToasts" role="status" aria-live="polite"></div>
+
+  <script src="header.js"></script>
+  <script src="shared.js"></script>
+  <script src="animals.js"></script>
+  <script src="footer.js"></script>
+
+  
+</body>
+</html>

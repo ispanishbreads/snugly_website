@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>snugly | shop all</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Bagong CSS file para sa page na ito -->
+  <link rel="stylesheet" href="shopall.css">
+</head>
+<body>
+
+  <div class="scene" aria-hidden="true">
+    <i class="blob blob-1"></i><i class="blob blob-2"></i><i class="blob blob-3"></i><i class="blob blob-4"></i>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="lens" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="2" seed="4" result="n"/>
+      <feGaussianBlur in="n" stdDeviation="3" result="nb"/>
+      <feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <script src="header.js"></script>
+
+  <main>
+    <section class="hero" id="hero" aria-label="Shop all">
+      <div class="stage" id="stage">
+        <div class="pile" id="pile" aria-hidden="true"></div>
+
+        <div class="hero-copy" id="heroCopy">
+          <h1>Meet all<br>our friends</h1>
+          <p>Every plush, one big pile of cuddles.</p>
+          <a class="cta" href="#products">SHOP ALL</a>
+        </div>
+
+        <div class="scroll-hint" id="scrollHint" aria-hidden="true">SCROLL</div>
+      </div>
+    </section>
+
+    <section class="shop" id="products" aria-labelledby="saTitle">
+      <div class="sa-head">
+        <h2 id="saTitle">All our friends</h2>
+        <p id="saSub">Every plush, one big pile of cuddles.</p>
+      </div>
+
+      <div class="sa-top" id="saTop">
+        <div class="sa-seg glass" id="saSeg" role="tablist" aria-label="Collection">
+          <i class="sa-pill" id="saPill"></i>
+          <button type="button" role="tab" class="is-on" data-group="all" aria-selected="true">ALL</button>
+          <button type="button" role="tab" data-group="animals" aria-selected="false">ANIMALS</button>
+          <button type="button" role="tab" data-group="little" aria-selected="false">LITTLE CHARACTERS</button>
+        </div>
+      </div>
+
+      <div class="sa-chips" id="saChips" hidden></div>
+
+      <div class="sa-bar">
+        <span class="sa-count" id="saCount" aria-live="polite">0 items</span>
+        <div class="sa-tools">
+          <button class="sa-btn" type="button" id="saFilterBtn" aria-expanded="false" aria-controls="saFilter">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>FILTER<span class="sa-n" id="saN" hidden>0</span>
+          </button>
+          <div class="sa-sort">
+            <button class="sa-btn" type="button" id="saSortBtn" aria-expanded="false" aria-haspopup="listbox">
+              SORT BY<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="sa-menu glass" id="saMenu" role="listbox" aria-label="Sort by">
+              <button type="button" role="option" data-sort="featured" aria-selected="true">Featured</button>
+              <button type="button" role="option" data-sort="az" aria-selected="false">A to Z</button>
+              <button type="button" role="option" data-sort="za" aria-selected="false">Z to A</button>
+              <button type="button" role="option" data-sort="low" aria-selected="false">Price: low to high</button>
+              <button type="button" role="option" data-sort="high" aria-selected="false">Price: high to low</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sa-filter" id="saFilter" inert>
+        <div class="sa-fin">
+          <div class="sa-fbox glass">
+            <div class="sa-fgroup"><h3>Size</h3><div>
+              <button class="sa-fchip" type="button" data-f="size" data-v="Small" aria-pressed="false">Small</button>
+              <button class="sa-fchip" type="button" data-f="size" data-v="Medium" aria-pressed="false">Medium</button>
+            </div></div>
+            <div class="sa-fgroup"><h3>Price</h3><div>
+              <button class="sa-fchip" type="button" data-f="price" data-v="under" aria-pressed="false">Under ₱1,000</button>
+              <button class="sa-fchip" type="button" data-f="price" data-v="mid" aria-pressed="false">₱1,000 to ₱1,250</button>
+              <button class="sa-fchip" type="button" data-f="price" data-v="high" aria-pressed="false">Over ₱1,250</button>
+            </div></div>
+            <div class="sa-fgroup"><h3>Extras</h3><div>
+              <button class="sa-fchip" type="button" data-f="tag" data-v="Personalize Me" aria-pressed="false">Personalize Me</button>
+              <button class="sa-fchip" type="button" data-f="tag" data-v="Best Seller" aria-pressed="false">Best Seller</button>
+              <button class="sa-fchip" type="button" data-f="tag" data-v="Trending" aria-pressed="false">Trending</button>
+              <button class="sa-fchip" type="button" data-f="tag" data-v="Just for you" aria-pressed="false">Just for you</button>
+              <button class="sa-fchip" type="button" data-f="wished" aria-pressed="false">On my wishlist</button>
+            </div></div>
+            <button class="sa-fclear" type="button" id="saClear">Clear all</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sa-grid" id="saGrid"></div>
+      <nav class="sa-pager" id="saPager" aria-label="Pages" hidden></nav>
+    </section>
+  </main>
+
+  <div class="bag-toasts" id="bagToasts" role="status" aria-live="polite"></div>
+
+  <script src="shared.js"></script>
+  <script src="animals.js"></script>
+  <script src="littlecharacters.js"></script>
+  
+  <!-- Bagong JS file para sa page na ito -->
+  <script src="shopall.js"></script>
+  
+  <script src="footer.js"></script>
+</body>
+</html>

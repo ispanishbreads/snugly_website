@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>snugly | animals</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="animalproduct.css">
+</head>
+<body>
+
+  <div class="scene" aria-hidden="true">
+    <i class="blob blob-1"></i><i class="blob blob-2"></i><i class="blob blob-3"></i><i class="blob blob-4"></i>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="lens" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="2" seed="4" result="n"/>
+      <feGaussianBlur in="n" stdDeviation="3" result="nb"/>
+      <feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+
+  <main class="pdp" id="pdp">
+
+    <div class="crumbs">
+      <a class="back glass" href="animals.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        BACK
+      </a>
+    </div>
+
+    <div class="pd" id="pd">
+
+      <!-- LEFT: the big picture + photo thumbnails -->
+      <div class="pd-left">
+        <div class="pd-hero" id="pdHero">
+          <img id="bigImg" alt="" draggable="false">
+          <span class="stitch" id="bigStitch" aria-hidden="true" data-pz></span>
+          <div class="pd-cname glass" aria-live="polite" data-pz><span id="colorName"></span></div>
+        </div>
+        <div class="pd-thumbs">
+          <button class="th-arrow" id="prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="th-strip" id="thumbs" role="group" aria-label="Choose a photo"></div>
+          <button class="th-arrow" id="next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+
+      <!-- MIDDLE: name, price, about, buttons -->
+      <div class="pd-mid">
+        <h1 class="name" id="pName"></h1>
+        <p class="price"><small>Price:</small><span id="pPrice"></span></p>
+        <button class="rv-link" id="rvLink" type="button" aria-expanded="false" aria-controls="rvPanel">
+          <span class="stars" id="rvLinkStars" aria-hidden="true">☆☆☆☆☆</span><b id="rvLinkAvg">0.0</b><span class="cnt-txt" id="rvLinkCount">No reviews yet</span>
+        </button>
+
+        <!-- ABOUT: a dictionary entry for this friend's name -->
+        <section class="about glass" id="about" aria-labelledby="aboutTitle">
+          <h2 id="aboutTitle"><button class="about-toggle" id="aboutBtn" type="button" aria-expanded="false" aria-controls="aboutBody"><span>About this friend</span><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button></h2>
+          <div class="about-body" id="aboutBody" role="region" aria-labelledby="aboutTitle" inert>
+            <div class="about-in"><div class="about-pad">
+              <dl>
+                <dt><dfn id="pDfn"></dfn></dt>
+                <dd class="grammar">noun</dd>
+                <dd class="spoken" id="pSpoken"></dd>
+                <dd class="meaning" id="pMeaning"></dd>
+                <dd class="origin" id="pOrigin"></dd>
+              </dl>
+              <ul class="facts" id="pFacts"></ul>
+            </div></div>
+          </div>
+        </section>
+
+        <!-- ADD TO BAG | wishlist paw -->
+        <div class="buy" id="buyRow" >
+          <button class="pillbtn" id="pzBtn" type="button" aria-expanded="false" aria-controls="pz" data-pz>PERSONALIZE ME</button>
+          <button class="pillbtn" id="buyBtn" type="button">ADD TO BAG</button>
+          <button class="wishb wish" id="wishB" type="button"  aria-pressed="false">
+            <span class="tip">add to wishlist</span>
+          </button>
+        </div>
+
+        <a class="how glass" data-pz id="howLink" href="personalizing.html">
+          <span>How personalizing works</span>
+          <i class="go"><svg viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h25M20 1l6 6-6 6"/></svg></i>
+        </a>
+
+    <!-- PERSONALIZE PANEL: slides open when PERSONALIZED ME is clicked -->
+    <section class="pz" id="pz" aria-label="Personalize your friend" inert data-pz>
+      <div class="pz-in"><div class="pz-box">
+
+        <div class="pz-card glass">
+          <div class="pz-row">
+            <div class="pz-lab">
+              <h3>Choose a color</h3>
+              <button class="rand" id="pzRand" type="button">choose for me</button>
+            </div>
+            <div class="pz-sw" id="pzSw" role="group" aria-label="Choose a color"><i class="psw-pill" id="pswPill"></i></div>
+          </div>
+
+          <hr class="dash">
+
+          <div class="pz-row">
+            <div class="pz-lab">
+              <h3 id="pzTextLab">Choose your text</h3>
+              <small>(Max 11 characters) (Required):</small>
+            </div>
+            <div>
+              <div class="pz-field">
+                <input type="text" id="pzText" maxlength="11" autocomplete="off" spellcheck="false" aria-labelledby="pzTextLab" aria-required="true">
+                <span class="cnt" id="pzCnt">0/11</span>
+              </div>
+              <label class="chkrow">
+                <input type="checkbox" id="pzOk">
+                <span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                <span>I have double checked all spelling is correct.</span>
+              </label>
+            </div>
+          </div>
+
+          <hr class="dash">
+
+          <dl class="pz-price" aria-label="Personalized price">
+            <div class="muted"><dt id="pzName"></dt><dd id="pzBase">₱1,200</dd></div>
+            <div class="muted"><dt>Personalizing</dt><dd id="pzFee">+₱500</dd></div>
+            <div class="tot"><dt>Total</dt><dd id="pzTotal">₱1,700</dd></div>
+          </dl>
+
+          <div class="pz-done">
+            <button class="pillbtn" id="pzAdd" type="button" disabled>ADD TO BAG</button>
+            <span class="hint" id="pzHint">Type your text and tick the box to continue.</span>
+          </div>
+        </div>
+
+      </div></div>
+    </section>
+      </div>
+
+      <!-- RIGHT: reviews side panel -->
+      <aside class="rv-panel" id="rvPanel" aria-label="Reviews" inert>
+        <button class="rv-x" id="rvX" type="button" aria-label="Close reviews">&times;</button>
+        <div class="rv-inner">
+          <div class="rv-tabs" role="tablist">
+            <button class="rv-t" role="tab" aria-selected="false" data-pane="paneInfo" type="button">information</button>
+            <button class="rv-t is-on" role="tab" aria-selected="true" data-pane="paneOverview" type="button">overview</button>
+          </div>
+
+          <div class="rv-pane" id="paneInfo" role="tabpanel" hidden>
+            <dl class="info-list" id="pInfo"></dl>
+          </div>
+
+          <div class="rv-pane" id="paneOverview" role="tabpanel">
+            <div class="rvw-sum glass">
+              <div class="rvw-score">
+                <span class="rvw-avg" id="rvwAvg">0.0</span>
+                <div><div class="rvw-stars" id="rvwAvgStars" aria-hidden="true">☆☆☆☆☆</div><span class="rvw-count" id="rvwCount">No reviews yet</span></div>
+              </div>
+              <button class="pillbtn" id="rvwOpen" type="button" aria-expanded="false" aria-controls="rvwFormWrap">WRITE A REVIEW</button>
+            </div>
+
+            <div class="rvw-form-wrap" id="rvwFormWrap" inert>
+              <div class="rvw-form-in">
+                <form class="rvw-form glass" id="rvwForm" novalidate>
+                  <div class="rvw-row">
+                    <div class="rvw-field"><label for="rvwName">Your name</label><input class="rvw-in" id="rvwName" maxlength="30" autocomplete="given-name" placeholder="e.g. Mika"></div>
+                    <div class="rvw-field"><span class="rvw-lab" id="rvwRateLab">Your rating</span>
+                      <div class="rvw-pick" id="rvwPick" role="radiogroup" aria-labelledby="rvwRateLab"></div></div>
+                  </div>
+                  <div class="rvw-field"><label for="rvwHead">Title (optional)</label><input class="rvw-in" id="rvwHead" maxlength="60" placeholder="Sum it up in a few words"></div>
+                  <div class="rvw-field"><label for="rvwText">Your review</label><textarea class="rvw-in" id="rvwText" maxlength="600" placeholder="How is your new friend doing?"></textarea></div>
+                  <div class="rvw-field"><span class="rvw-lab">Add photos (optional)</span>
+                    <div class="rvw-up" id="rvwUp">
+                      <button class="rvw-add" id="rvwAdd" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 016.5 6h1.2l1.3-2h6l1.3 2h1.2A2.5 2.5 0 0120 8.5v8a2.5 2.5 0 01-2.5 2.5h-11A2.5 2.5 0 014 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg>Add photo</button>
+                    </div>
+                    <input id="rvwFile" type="file" accept="image/*" multiple hidden>
+                    <span class="rvw-note">Up to 3 photos, 5 MB each.</span>
+                  </div>
+                  <div class="rvw-err" id="rvwErr" role="alert"></div>
+                  <div class="rvw-actions">
+                    <button class="pillbtn" type="submit">POST REVIEW</button>
+                    <button class="rand" id="rvwCancel" type="button">cancel</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <ul class="rvw-list" id="rvwList" aria-live="polite">
+              <li class="rvw-empty" id="rvwEmpty">No reviews yet. Be the first to tell us how your friend is doing.</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- SEE IT STITCHED (bunny + bear) -->
+    <section class="stitched" aria-labelledby="stitchedTitle" data-pz>
+      <h2 id="stitchedTitle">See it stitched</h2>
+      <p class="stitched-sub" id="stitchedSub"></p>
+      <ul class="sx-grid" id="sxGrid"></ul>
+    </section>
+
+    <div class="rvw-lb" id="rvwLb" aria-hidden="true"><button type="button" id="rvwLbX" aria-label="Close photo">&times;</button><img alt=""></div>
+
+    <!-- MEET MY FRIENDS | TRENDING -->
+    <section class="more" aria-label="More friends">
+      <div class="more-tabs glass" role="tablist">
+        <i class="more-pill" id="morePill"></i>
+        <button class="more-tab is-on" role="tab" aria-selected="true"  data-tab="friends">Meet my friends</button>
+        <button class="more-tab"       role="tab" aria-selected="false" data-tab="trending">Trending</button>
+      </div>
+      <div class="more-grid" id="moreGrid" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <button class="rv-tab" id="rvTab" type="button" aria-expanded="false" aria-controls="rvPanel" aria-label="Open reviews">
+    <b id="rvTabAvg">0.0</b><span class="st" aria-hidden="true">★★★★★</span><small id="rvTabCount">No reviews yet</small>
+  </button>
+  <div class="rv-back" id="rvBack"></div>
+
+  <div class="bag-toasts" id="bagToasts" role="status" aria-live="polite"></div>
+
+  <script src="header.js"></script>
+  <script src="shared.js"></script>
+  <script src="animalproduct.js"></script>
+  <script src="footer.js"></script>
+</body>
+</html>
